@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Mona_Sans } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
+import { Analytics } from "@vercel/analytics/next";
 import { SiteLoader, SmoothScroll } from "@/components/motion";
 import { LOADER_BOOT_SCRIPT } from "@/components/motion/loaderBoot";
 import "../styles/tokens.css";
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteLoader />
         <SmoothScroll />
         {children}
+        <Analytics />
       </body>
     </html>
   );
