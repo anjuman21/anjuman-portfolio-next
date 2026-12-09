@@ -5,6 +5,7 @@ import styles from "./Contact.module.css";
 // Figma: "Footer · Serif invitation" (176:2120)
 
 const EMAIL = "sharearanjuman1@gmail.com";
+const BOOKING_URL = "https://cal.com/anjuman-sharear";
 
 // Profile URLs aren't in the Figma frame — fill these in.
 // Resume: add { label: "Resume", href: "/resume.pdf" } once the file is ready.
@@ -34,7 +35,7 @@ export function Contact() {
             {EMAIL}
           </Text>
         </a>
-        <Button variant="marquee" href={`mailto:${EMAIL}?subject=Book%20a%20call`}>
+        <Button variant="marquee" href={BOOKING_URL}>
           Book a call
         </Button>
       </Reveal>
