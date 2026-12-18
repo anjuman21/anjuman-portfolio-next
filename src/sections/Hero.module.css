@@ -100,11 +100,13 @@
 
 .designer {
   align-self: flex-end;
+  font-style: italic;
 }
 
 .headlineSide .dashboard {
-  font-size: calc(var(--typography-mega-font-size) * 0.933);
+  font-size: calc(var(--typography-mega-font-size) * 0.926);
   line-height: calc(var(--typography-mega-font-size) * 0.88);
+  letter-spacing: -0.06em;
 }
 
 /* FlipCard: let the front face size the card; the back overlays it. */
