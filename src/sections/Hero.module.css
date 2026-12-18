@@ -102,6 +102,11 @@
   align-self: flex-end;
 }
 
+.headlineSide .dashboard {
+  font-size: calc(var(--typography-mega-font-size) * 0.933);
+  line-height: calc(var(--typography-mega-font-size) * 0.88);
+}
+
 /* FlipCard: let the front face size the card; the back overlays it. */
 .flip {
   inline-size: 100%;
