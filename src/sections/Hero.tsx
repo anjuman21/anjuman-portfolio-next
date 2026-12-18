@@ -170,7 +170,7 @@ export function Hero() {
             <Text variant="mega" tone="primary" nowrap className={styles.dashboard}>
               <span aria-hidden="true">Dashboard</span>
             </Text>
-            <Text variant="accentItalic" tone="primary" nowrap className={styles.designer}>
+            <Text variant="display" tone="primary" nowrap className={styles.designer}>
               <span aria-hidden="true">Designer
               </span>
             </Text>
