@@ -79,7 +79,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--space-24);
+  gap: 1px;
   inline-size: 100%;
 }
 
@@ -89,8 +89,17 @@
   inline-size: min(100%, var(--hero-card-width));
 }
 
-.surname {
-  flex-shrink: 0;
+.headlineSide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  
+}
+
+.designer {
+  align-self: flex-end;
 }
 
 /* FlipCard: let the front face size the card; the back overlays it. */
@@ -346,7 +355,7 @@
     gap: var(--space-30);
   }
 
-  .surname {
+  .headlineSide {
     order: -1;
     align-self: flex-end;
   }
