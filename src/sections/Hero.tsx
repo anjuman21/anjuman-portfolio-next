@@ -167,7 +167,7 @@ export function Hero() {
             </TiltCard>
           </Reveal>
           <Reveal y={40} delay={0.1} className={styles.headlineSide}>
-            <Text variant="mega" tone="primary" nowrap>
+            <Text variant="mega" tone="primary" nowrap className={styles.dashboard}>
               <span aria-hidden="true">Dashboard</span>
             </Text>
             <Text variant="accentItalic" tone="primary" nowrap className={styles.designer}>
