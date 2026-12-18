@@ -151,12 +151,12 @@ export function Hero() {
       <section id="top" className={styles.hero} aria-labelledby="hero-title">
         <DotField className={styles.dots} />
         <h1 id="hero-title" className={styles.srOnly}>
-          Anjuman Sharear, UI/UX designer
+          SaaS Dashboard Designer
         </h1>
 
         <Reveal y={40}>
           <Text variant="mega" tone="primary" nowrap>
-            <span aria-hidden="true">Anjuman</span>
+            <span aria-hidden="true">SaaS</span>
           </Text>
         </Reveal>
 
@@ -166,9 +166,13 @@ export function Hero() {
               <FlipCard className={styles.flip} trigger="hover" ease={EASE.flip} front={<CardFront />} back={<CardBack />} />
             </TiltCard>
           </Reveal>
-          <Reveal y={40} delay={0.1} className={styles.surname}>
+          <Reveal y={40} delay={0.1} className={styles.headlineSide}>
             <Text variant="mega" tone="primary" nowrap>
-              <span aria-hidden="true">Sharear</span>
+              <span aria-hidden="true">Dashboard</span>
+            </Text>
+            <Text variant="accentItalic" tone="primary" nowrap className={styles.designer}>
+              <span aria-hidden="true">Designer
+              </span>
             </Text>
           </Reveal>
         </div>
