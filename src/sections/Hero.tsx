@@ -150,8 +150,10 @@ export function Hero() {
 
       <section id="top" className={styles.hero} aria-labelledby="hero-title">
         <DotField className={styles.dots} />
+        {/* Text equivalent of the giant "SaaS Dashboard Designer" headline below (aria-hidden),
+            plus the name shown on the card, so the page's one H1 names who it is about. */}
         <h1 id="hero-title" className={styles.srOnly}>
-          SaaS Dashboard Designer
+          Anjuman Sharear — SaaS Dashboard Designer
         </h1>
 
         <Reveal y={40}>

@@ -4,6 +4,7 @@ import { GoogleTagManager } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SiteLoader, SmoothScroll } from "@/components/motion";
 import { LOADER_BOOT_SCRIPT } from "@/components/motion/loaderBoot";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, STRUCTURED_DATA, serializeJsonLd } from "@/lib/site";
 import "../styles/tokens.css";
 import "./globals.css";
 
@@ -15,9 +16,41 @@ const monaSans = Mona_Sans({
   display: "swap",
 });
 
+// No og:image / twitter:image yet: there is no 1200×630 preview asset in /public, and the
+// square portrait would crop badly in large cards. Add one here once it is designed.
 export const metadata: Metadata = {
-  title: "Anjuman Sharear — UI/UX Designer",
-  description: "UI/UX designer turning ideas into calm, token-driven products.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -26,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" data-theme="light" className={monaSans.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: LOADER_BOOT_SCRIPT }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(STRUCTURED_DATA) }} />
       </head>
       <GoogleTagManager gtmId="GTM-NM4VDPTN" />
       <body>
