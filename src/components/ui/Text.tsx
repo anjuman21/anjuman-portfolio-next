@@ -22,7 +22,9 @@ export type TextTone =
   | "brand"
   | "inverse"
   | "inverseSecondary"
-  | "brandOnInverse";
+  | "brandOnInverse"
+  | "onBrand"
+  | "onBrandSecondary";
 
 type TextProps = {
   children: ReactNode;

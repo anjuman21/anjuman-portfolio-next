@@ -98,6 +98,8 @@
   --color-text-inverse: var(--color-ivory-50);
   --color-text-inverse-secondary: var(--color-taupe-400);
   --color-text-brand-on-inverse: var(--color-gold-400);
+  --color-text-on-brand: var(--color-umber-900);
+  --color-text-on-brand-secondary: var(--color-umber-700);
   --color-text-success: var(--color-green-700);
 
   --color-border-neutral-subtle: var(--color-ivory-400);
@@ -126,6 +128,8 @@
   --color-text-inverse: var(--color-umber-950);
   --color-text-inverse-secondary: var(--color-taupe-700);
   --color-text-brand-on-inverse: var(--color-gold-700);
+  --color-text-on-brand: var(--color-umber-900);
+  --color-text-on-brand-secondary: var(--color-umber-700);
   --color-text-success: var(--color-green-300);
 
   --color-border-neutral-subtle: var(--color-umber-800);
