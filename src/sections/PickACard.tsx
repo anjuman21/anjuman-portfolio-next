@@ -3,10 +3,10 @@
 import Image from "next/image";
 import { useState } from "react";
 import { IconButton, SectionHeading, Text } from "@/components/ui";
-import { DragCarousel, Reveal, RingCarousel } from "@/components/motion";
+import { DragCarousel, Reveal, RibbonGallery } from "@/components/motion";
 import styles from "./PickACard.module.css";
 
-// Desktop — Figma: "Work · Tilted carousel (images only)" (213:2061), a ring that turns by itself.
+// Desktop — scroll scene: the heading crosses the screen, a ribbon of cards winds around it, then the cards land in a grid.
 // Tablet and mobile — Figma: "Work · Fanned deck" (176:2208 / 176:2390), a drag gallery (cover-flow).
 
 type Card = {
@@ -64,19 +64,35 @@ const CARDS: Card[] = [
   },
 ];
 
-// Desktop ring, in Figma order: Zentra starts at the front.
-const RING: { title: string; image?: string }[] = [
-  { title: "Zentra", image: "/figma/work/zentra-desktop.png" },
-  { title: "Mira" },
-  { title: "Flight booking" },
-  { title: "GridZero" },
-  { title: "Opsyra" },
+// Desktop grid: the five cards plus SoulSound, to fill two rows of three.
+const [GRIDZERO, OPSYRA, ZENTRA, MIRA, FLIGHT] = CARDS;
+const GRID: Card[] = [
+  GRIDZERO,
+  MIRA,
+  OPSYRA,
+  {
+    title: "SoulSound",
+    subtitle: "Music streaming · 2025",
+    image: "/figma/work/soulsound-case-study.png",
+    note: "Music streaming concept",
+    href: "https://www.behance.net/gallery/231780359/SoulSound-Frequency-Based-Music-for-Inner-Peace",
+    linkLabel: "View case study",
+  },
+  FLIGHT,
+  { ...ZENTRA, image: "/figma/work/zentra-desktop.png" },
 ];
 
-const RING_CARDS = RING.flatMap(({ title, image }) => {
-  const card = CARDS.find((c) => c.title === title);
-  return card ? [{ ...card, image: image ?? card.image }] : [];
-});
+// Desktop ribbon, first card first. Neighbours alternate between light and dark.
+const RIBBON = [
+  "/figma/cards/gridzero.png",
+  "/figma/work/soulsound-case-study.png",
+  "/figma/cards/flight-booking.png",
+  "/figma/cards/mira.png",
+  "/figma/work/zentra-desktop.png",
+  "/figma/work/gofood-case-study.png",
+  "/figma/cards/opsyra.png",
+  "/figma/services/design-system.png",
+];
 
 export function PickACard() {
   // Zentra (index 2) starts in the centre, as in Figma.
@@ -86,7 +102,7 @@ export function PickACard() {
   const current = CARDS[active] ?? CARDS[0];
 
   return (
-    <section id="playground" className={styles.section} aria-labelledby="playground-title">
+    <section id="playground" className={styles.section} aria-label="Pick a card">
       <Reveal className={styles.header}>
         <SectionHeading id="playground-title" eyebrow="Selected work" title="Pick a card" />
         <Text variant="accentItalicSm" tone="secondary" className={styles.aside} nowrap>
@@ -94,32 +110,49 @@ export function PickACard() {
         </Text>
       </Reveal>
 
-      <Reveal y={60} className={styles.ringWrap}>
-        <RingCarousel
-          items={RING_CARDS}
-          getKey={(card) => card.title}
-          label="Projects: drag to turn, click a card to view the design"
-          className={styles.ring}
-          itemClassName={styles.ringItem}
-          renderItem={(card) => (
-            <a
-              href={card.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              draggable={false}
-              className={styles.ringCard}
-              aria-label={`${card.title}, ${card.subtitle}: ${card.linkLabel} (opens in a new tab)`}
-            >
-              <Image src={card.image} alt={`${card.title}, ${card.subtitle}`} fill sizes="832px" draggable={false} />
+      <RibbonGallery
+        className={styles.scene}
+        itemClassName={styles.sceneItem}
+        lines={[
+          <Text key="pick" as="span" variant="display" tone="primary" nowrap>
+            Pick a
+          </Text>,
+          <Text key="card" as="span" variant="display" tone="primary" nowrap>
+            card
+          </Text>,
+        ]}
+        kicker={
+          <Text as="span" variant="accentItalicSm" tone="secondary" nowrap>
+            any card!
+          </Text>
+        }
+        ribbon={RIBBON}
+        items={GRID}
+        getKey={(card) => card.title}
+        renderItem={(card) => (
+          <a
+            href={card.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.sceneCard}
+            aria-label={`${card.title}, ${card.subtitle}: ${card.linkLabel} (opens in a new tab)`}
+          >
+            <Image src={card.image} alt="" fill sizes="25vw" />
+          </a>
+        )}
+        footer={
+          <div className={styles.sceneFooter}>
+            <Text tone="secondary" className={styles.sceneNote}>
+              Dashboards, AI tools and mobile apps. Click a card to see the full design.
+            </Text>
+            <a href="https://dribbble.com/Anjumansharear" target="_blank" rel="noopener noreferrer" className={styles.captionLink}>
+              <Text as="span" variant="button" nowrap>
+                {DRIBBBLE} ↗
+              </Text>
             </a>
-          )}
-          renderBack={(card) => (
-            <span className={styles.ringCard}>
-              <Image src={card.image} alt="" fill sizes="832px" draggable={false} />
-            </span>
-          )}
-        />
-      </Reveal>
+          </div>
+        }
+      />
 
       <Reveal y={60} className={styles.fanWrap}>
         <DragCarousel

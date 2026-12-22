@@ -1,0 +1,98 @@
+/* Without [data-scene] (reduced motion, or before the script runs) this is a plain heading, grid and footer. */
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-40);
+  inline-size: 100%;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: var(--space-24);
+  margin: 0;
+}
+
+.canvas {
+  display: none;
+  color: var(--color-border-neutral-subtle); /* the renderer reads this for the card outline */
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer {
+  inline-size: 100%;
+}
+
+/* ---------- Scroll scene: everything shares one pinned screen ---------- */
+.stage[data-scene] {
+  display: block;
+  block-size: 100svh;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.stage[data-scene] .heading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: 1fr auto 1fr / 100%;
+  gap: 0;
+}
+
+.stage[data-scene] .line {
+  inline-size: max-content;
+  align-self: start;
+  justify-self: start;
+  will-change: transform;
+}
+
+.stage[data-scene] .line:first-child {
+  align-self: end;
+}
+
+.stage[data-scene] .kicker {
+  justify-self: center;
+}
+
+.stage[data-scene] .canvas {
+  z-index: 1; /* cards pass in front of the heading and footer */
+  display: block;
+}
+
+.stage[data-scene] .grid {
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+  align-content: center;
+  justify-content: center;
+  pointer-events: none; /* the empty areas must not cover the footer link */
+}
+
+.stage[data-scene] .item {
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.stage[data-scene] .footer {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+}
