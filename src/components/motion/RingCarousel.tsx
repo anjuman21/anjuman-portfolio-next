@@ -28,9 +28,9 @@ type RingCarouselProps<T> = {
   itemClassName?: string;
 };
 
-/** Ring radius and camera distance, as multiples of the card width (Figma: 487.7 and 2322.6 at a 487.7 card). */
-const RADIUS = 1;
-const PERSPECTIVE = 4.762;
+/** Ring radius and camera distance, as multiples of the card width (Figma: 808.5 and 3850 at a 1050 card). */
+const RADIUS = 0.77;
+const PERSPECTIVE = 3.667;
 /**
  * Cards are laid out this much larger and scaled back down. Browsers draw a 3D layer at its layout
  * size, and the camera enlarges the front card 1.27×, so without this it looks soft.
