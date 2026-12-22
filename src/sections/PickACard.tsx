@@ -110,12 +110,12 @@ export function PickACard() {
               className={styles.ringCard}
               aria-label={`${card.title}, ${card.subtitle}: ${card.linkLabel} (opens in a new tab)`}
             >
-              <Image src={card.image} alt={`${card.title}, ${card.subtitle}`} fill sizes="640px" draggable={false} />
+              <Image src={card.image} alt={`${card.title}, ${card.subtitle}`} fill sizes="832px" draggable={false} />
             </a>
           )}
           renderBack={(card) => (
             <span className={styles.ringCard}>
-              <Image src={card.image} alt="" fill sizes="640px" draggable={false} />
+              <Image src={card.image} alt="" fill sizes="832px" draggable={false} />
             </span>
           )}
         />

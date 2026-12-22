@@ -31,9 +31,11 @@
 }
 
 .ring {
-  --ring-card-width: min(488px, 33.87vw); /* Figma card on the 1440 frame, scales down with it */
+  /* Figma card on the 1440 frame. The ring is twice as wide, so it fills the content width as it turns.
+     It scales down with the page, and on short screens so the whole ring stays in view. */
+  --ring-card-width: min(640px, 44.44vw, 84svh);
   inline-size: 100%;
-  block-size: calc(var(--ring-card-width) * 1.381);
+  block-size: calc(var(--ring-card-width) * 1.1375);
   overflow: clip;
   cursor: grab;
   user-select: none;
