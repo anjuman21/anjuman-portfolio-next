@@ -347,6 +347,27 @@
   white-space: pre;
 }
 
+/* ---------- Desktop narrower than the 1440 frame ----------
+   The headline shrinks with the screen, from the desktop token sizes at 1440 to the tablet
+   ones at 1024 (220 → 128 and 120 → 88), so "Dashboard" never runs past the edge. */
+@media (1024px < width < 1440px) {
+  .hero {
+    --typography-mega-font-size: calc(128px + (100vw - 1024px) * 0.2212);
+    --typography-mega-line-height: calc(var(--typography-mega-font-size) * 0.88);
+    --typography-mega-letter-spacing: calc(var(--typography-mega-font-size) * -0.06);
+    --typography-display-font-size: calc(88px + (100vw - 1024px) * 0.0769);
+    --typography-display-line-height: calc(var(--typography-display-font-size) * 0.95);
+    --typography-display-letter-spacing: calc(var(--typography-display-font-size) * -0.05);
+  }
+}
+
+/* Just above tablet, the full menu only fits with tighter links. */
+@media (1024px < width < 1200px) {
+  .links {
+    gap: var(--space-24);
+  }
+}
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1024px) {
   .links {
