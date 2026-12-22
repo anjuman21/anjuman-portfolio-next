@@ -1,4 +1,4 @@
-/* Desktop: Work · Tilted carousel (213:2061). Motion lives in RingCarousel.
+/* Desktop: scroll scene. Motion lives in RibbonGallery.
    Tablet and mobile: Work · Fanned deck. Motion lives in DragCarousel. */
 
 .section {
@@ -25,52 +25,49 @@
   transform-origin: left bottom;
 }
 
-/* ---------- Desktop: tilted ring ---------- */
-.ringWrap {
-  inline-size: calc(100% + var(--layout-margin) * 2); /* full frame width, past the margins */
-}
-
-.ring {
-  /* Figma card on the 1440 frame. The ring is twice as wide, so it fills the content width as it turns.
-     It scales down with the page, and on short screens so the whole ring stays in view. */
-  --ring-card-width: min(640px, 44.44vw, 84svh);
+/* ---------- Desktop: scroll scene ---------- */
+.scene {
   inline-size: 100%;
-  block-size: calc(var(--ring-card-width) * 1.1375);
-  overflow: clip;
-  cursor: grab;
-  user-select: none;
-  -webkit-user-select: none;
 }
 
-.ring[data-dragging],
-.ring[data-dragging] .ringCard {
-  cursor: grabbing;
-}
-
-.ringItem {
+.sceneItem {
+  /* A quarter of the screen, and never so tall that two rows leave a short screen. */
+  inline-size: min(25vw, 42svh);
   aspect-ratio: 487.742 / 346.994;
 }
 
-.ringCard {
+.sceneCard {
   position: relative;
   display: block;
   block-size: 100%;
   border: 1px solid var(--color-border-neutral-subtle);
-  border-radius: var(--radius-5);
+  border-radius: var(--radius-10);
   background: var(--color-bg-surface);
   overflow: hidden;
 }
 
-.ringCard:focus-visible {
+.sceneCard:focus-visible {
   outline-offset: var(--space-4);
 }
 
-.ringCard img {
+.sceneCard img {
   object-fit: cover;
 }
 
+.sceneFooter {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-24);
+  padding: var(--space-32) var(--layout-margin);
+}
+
+.sceneNote {
+  max-inline-size: 36ch;
+}
+
 @media (width <= 1024px) {
-  .ringWrap {
+  .scene {
     display: none;
   }
 }
@@ -227,12 +224,14 @@
   }
 }
 
-/* ---------- Desktop: ring only ---------- */
+/* ---------- Desktop: scroll scene only ---------- */
 @media (width > 1024px) {
   .section {
-    padding-block: var(--space-section-y);
+    max-inline-size: none; /* the scene uses the whole screen */
+    padding-inline: 0;
   }
 
+  .header,
   .fanWrap,
   .hint,
   .controls {
