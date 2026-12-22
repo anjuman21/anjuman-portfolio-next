@@ -64,20 +64,19 @@ const CARDS: Card[] = [
   },
 ];
 
-// Desktop ring, in Figma order. The angles are hand-tuned in Figma, so they aren't evenly spaced.
-const RING: { title: string; angle: number; image?: string }[] = [
-  { title: "Zentra", angle: 0, image: "/figma/work/zentra-desktop.png" },
-  { title: "Mira", angle: 55 },
-  { title: "Flight booking", angle: 135 },
-  { title: "GridZero", angle: 225 },
-  { title: "Opsyra", angle: 305 },
+// Desktop ring, in Figma order: Zentra starts at the front.
+const RING: { title: string; image?: string }[] = [
+  { title: "Zentra", image: "/figma/work/zentra-desktop.png" },
+  { title: "Mira" },
+  { title: "Flight booking" },
+  { title: "GridZero" },
+  { title: "Opsyra" },
 ];
 
 const RING_CARDS = RING.flatMap(({ title, image }) => {
   const card = CARDS.find((c) => c.title === title);
   return card ? [{ ...card, image: image ?? card.image }] : [];
 });
-const RING_ANGLES = RING.map((r) => r.angle);
 
 export function PickACard() {
   // Zentra (index 2) starts in the centre, as in Figma.
@@ -98,7 +97,6 @@ export function PickACard() {
       <Reveal y={60} className={styles.ringWrap}>
         <RingCarousel
           items={RING_CARDS}
-          angles={RING_ANGLES}
           getKey={(card) => card.title}
           label="Projects: drag to turn, click a card to view the design"
           className={styles.ring}
@@ -112,8 +110,13 @@ export function PickACard() {
               className={styles.ringCard}
               aria-label={`${card.title}, ${card.subtitle}: ${card.linkLabel} (opens in a new tab)`}
             >
-              <Image src={card.image} alt={`${card.title}, ${card.subtitle}`} fill sizes="640px" draggable={false} />
+              <Image src={card.image} alt={`${card.title}, ${card.subtitle}`} fill sizes="832px" draggable={false} />
             </a>
+          )}
+          renderBack={(card) => (
+            <span className={styles.ringCard}>
+              <Image src={card.image} alt="" fill sizes="832px" draggable={false} />
+            </span>
           )}
         />
       </Reveal>
