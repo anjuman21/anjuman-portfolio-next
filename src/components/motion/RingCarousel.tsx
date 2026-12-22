@@ -11,11 +11,11 @@ if (typeof window !== "undefined") {
 
 type RingCarouselProps<T> = {
   items: T[];
-  /** Where each item sits on the ring, in degrees. Same order and length as items. */
-  angles: number[];
   getKey: (item: T, index: number) => string;
   /** Renders one card. Return a link: a click opens the front card and brings any other card to the front. */
   renderItem: (item: T, index: number) => ReactNode;
+  /** What shows once a card has turned away. Without it, visitors see the front mirrored. Decorative: hidden from assistive tech. */
+  renderBack?: (item: T, index: number) => ReactNode;
   /** Accessible name for the carousel. */
   label: string;
   /** Lean of the whole ring, in degrees. */
@@ -41,12 +41,17 @@ const FRONT_RANGE = 30;
 /** How quickly the ring speeds up and slows down (higher is snappier). */
 const SPEED_EASE = 4;
 
+const FILL: CSSProperties = { position: "absolute", inset: 0 };
+/** Two faces, back to back. Each one hides when it points away from the visitor. */
+const FRONT: CSSProperties = { ...FILL, backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" };
+const BACK: CSSProperties = { ...FRONT, transform: "rotateY(180deg)" };
+
 const toDegrees = (radians: number) => (radians * 180) / Math.PI;
 /** Shortest signed turn, in [-180, 180). */
 const shortest = (degrees: number) => ((((degrees + 180) % 360) + 360) % 360) - 180;
 
 /**
- * Tilted 3D ring of cards that keeps turning on its own. It slows to a stop while the
+ * Tilted 3D ring of evenly spaced cards that keeps turning on its own. It slows to a stop while the
  * pointer is over a card, a card has keyboard focus, or the ring is being dragged, then
  * carries on. Off-screen it pauses. Under reduced motion it never turns by itself and
  * moves are instant.
@@ -54,9 +59,9 @@ const shortest = (degrees: number) => ((((degrees + 180) % 360) + 360) % 360) - 
  */
 export function RingCarousel<T>({
   items,
-  angles,
   getKey,
   renderItem,
+  renderBack,
   label,
   tilt = 10,
   speed = 12,
@@ -68,7 +73,8 @@ export function RingCarousel<T>({
   const ringRef = useRef<HTMLUListElement>(null);
   const draggedRef = useRef(false);
   const api = useRef<{ goTo: (index: number) => void; nearest: () => number; offset: (index: number) => number } | null>(null);
-  const angleKey = angles.join();
+  const count = items.length;
+  const step = 360 / count;
 
   useGSAP(
     (_, contextSafe) => {
@@ -76,7 +82,7 @@ export function RingCarousel<T>({
       const ring = ringRef.current;
       if (!stage || !ring || !contextSafe) return;
       const reduced = window.matchMedia(MOTION_REDUCED).matches;
-      const stops = angleKey.split(",").map(Number);
+      const stops = Array.from({ length: count }, (_, i) => i * step);
 
       const state = { spin: 0, velocity: 0, hover: false, pressed: false, inView: false, resumeAt: 0 };
       const proxy = document.createElement("div");
@@ -212,7 +218,7 @@ export function RingCarousel<T>({
         api.current = null;
       };
     },
-    { scope: stageRef, dependencies: [angleKey, speed, resumeDelay] }
+    { scope: stageRef, dependencies: [count, speed, resumeDelay] }
   );
 
   const indexOf = (target: EventTarget) => {
@@ -245,7 +251,7 @@ export function RingCarousel<T>({
     const index = indexOf(e.target);
     if (index < 0) return;
     e.preventDefault();
-    const next = (index + (e.key === "ArrowRight" ? 1 : -1) + items.length) % items.length;
+    const next = (index + (e.key === "ArrowRight" ? 1 : -1) + count) % count;
     ringRef.current?.children[next]?.querySelector<HTMLElement>("a, button")?.focus({ preventScroll: true });
   };
 
@@ -263,7 +269,8 @@ export function RingCarousel<T>({
       onFocus={onFocus}
       onKeyDown={onKeyDown}
     >
-      <div style={{ position: "absolute", inset: 0, transformStyle: "preserve-3d", transform: `rotateZ(${tilt}deg)` }}>
+      {/* These two layers cut through the middle of the ring, so they must let clicks reach the cards behind them. */}
+      <div style={{ ...FILL, transformStyle: "preserve-3d", transform: `rotateZ(${tilt}deg)`, pointerEvents: "none" }}>
         <ul
           ref={ringRef}
           style={{ position: "absolute", inset: 0, margin: 0, padding: 0, listStyle: "none", transformStyle: "preserve-3d" }}
@@ -274,13 +281,20 @@ export function RingCarousel<T>({
               className={itemClassName}
               style={{
                 position: "absolute",
+                pointerEvents: "auto",
                 top: "50%",
                 left: "50%",
                 inlineSize: `calc(var(--ring-card-width) * ${SUPERSAMPLE})`,
-                transform: `translate(-50%, -50%) rotateY(${angles[i]}deg) translateZ(calc(var(--ring-card-width) * ${RADIUS})) scale(${1 / SUPERSAMPLE})`,
+                transformStyle: "preserve-3d",
+                transform: `translate(-50%, -50%) rotateY(${i * step}deg) translateZ(calc(var(--ring-card-width) * ${RADIUS})) scale(${1 / SUPERSAMPLE})`,
               }}
             >
-              {renderItem(item, i)}
+              <div style={renderBack ? FRONT : FILL}>{renderItem(item, i)}</div>
+              {renderBack && (
+                <div aria-hidden="true" style={BACK}>
+                  {renderBack(item, i)}
+                </div>
+              )}
             </li>
           ))}
         </ul>
