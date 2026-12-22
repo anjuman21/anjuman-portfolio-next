@@ -113,6 +113,12 @@
 .brandOnInverse {
   color: var(--color-text-brand-on-inverse);
 }
+.onBrand {
+  color: var(--color-text-on-brand);
+}
+.onBrandSecondary {
+  color: var(--color-text-on-brand-secondary);
+}
 
 .nowrap {
   white-space: nowrap;

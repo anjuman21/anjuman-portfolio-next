@@ -1,4 +1,4 @@
-/* Services · List + glowing preview (176:2064) */
+/* Desktop: Services · List (235:3773). Tablet and mobile: Services · List + glowing preview. */
 
 .section {
   position: relative;
@@ -8,8 +8,13 @@
   overflow: hidden;
 }
 
-.bg {
+.art {
+  position: absolute;
   z-index: -2;
+  inset: 0;
+}
+
+.bg {
   object-fit: cover;
 }
 
@@ -133,4 +138,165 @@
   .item {
     padding: var(--space-14) var(--space-16);
   }
+}
+
+/* ---------- Desktop: full-width rows ---------- */
+.desktop {
+  display: none;
+}
+
+@media (width > 1024px) {
+  .inner {
+    display: none;
+  }
+
+  /* Figma: the art is wider than the 1440 frame and centred on it. */
+  .art {
+    --art-width: 1906px;
+    inset-inline: min(0px, calc((100% - var(--art-width)) / 2));
+  }
+
+  .overlay {
+    background: color-mix(in srgb, black 73%, transparent); /* Figma: black overlay, not a token */
+  }
+
+  .desktop {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-80);
+    max-inline-size: var(--layout-frame-width);
+    margin-inline: auto;
+    padding: var(--space-section-y) var(--layout-margin);
+  }
+}
+
+.heading {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-48);
+}
+
+.headingTitle {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+}
+
+.flush {
+  display: flex;
+  margin: 0;
+}
+
+.intro {
+  --intro-width: 440px;
+  flex: 0 1 var(--intro-width);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  border-block-start: 1px solid var(--color-border-inverse);
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-32);
+  padding: var(--space-40) var(--space-24);
+  border-block-end: 1px solid var(--color-border-inverse);
+  opacity: 0.5;
+  overflow: clip;
+  transition:
+    background-color var(--motion-duration-base) var(--motion-ease-out),
+    opacity var(--motion-duration-base) var(--motion-ease-out);
+}
+
+.rowActive {
+  background: var(--color-bg-brand-bold);
+  opacity: 1;
+}
+
+.fade {
+  transition: color var(--motion-duration-base) var(--motion-ease-out);
+}
+
+.rowName {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  min-inline-size: 0;
+  container-type: inline-size;
+}
+
+.rowName h3 {
+  flex: none;
+  margin-inline-end: var(--space-16);
+  white-space: nowrap;
+}
+
+/* Preview card: sits left of the copy, taller than the row so its corners tuck under the edge. */
+.rowPreview {
+  --preview-width: 208px;
+  position: relative;
+  flex: 0 1 var(--preview-width);
+  aspect-ratio: 208 / 136;
+  margin-block: calc(var(--space-36) * -1);
+  margin-inline-start: auto;
+  border-radius: var(--radius-12);
+  background: var(--color-bg-surface);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(var(--space-24)) rotate(0deg) scale(0.9);
+  transition:
+    opacity var(--motion-duration-fast) var(--motion-ease-out),
+    transform var(--motion-duration-slow) var(--motion-ease-out);
+}
+
+/* Space between the preview and the copy; gives way first when a title is long. */
+.rowName::after {
+  flex: 0 1000 var(--space-60);
+  content: "";
+}
+
+.rowActive .rowPreview {
+  opacity: 1;
+  transform: rotate(4deg);
+}
+
+/* Narrow desktop: no room beside the title. */
+@container (width < 540px) {
+  .rowPreview {
+    display: none;
+  }
+}
+
+.rowPreview img {
+  object-fit: cover;
+}
+
+.rowCopy {
+  --copy-width: clamp(210px, 40vw - 196px, 380px);
+  display: flex;
+  flex: 0 0 var(--copy-width);
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.rowArrow {
+  flex: 0 0 var(--space-48);
+  block-size: var(--space-48);
+  background: var(--color-icon-inverse);
+  mask: url("/figma/icons/arrow-up-right-lg.svg") center / contain no-repeat;
+  -webkit-mask: url("/figma/icons/arrow-up-right-lg.svg") center / contain no-repeat;
+  transition:
+    background-color var(--motion-duration-base) var(--motion-ease-out),
+    transform var(--motion-duration-base) var(--motion-ease-out);
+}
+
+.rowActive .rowArrow {
+  background: var(--color-text-on-brand);
+  transform: rotate(45deg);
 }
