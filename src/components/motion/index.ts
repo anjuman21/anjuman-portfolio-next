@@ -6,6 +6,7 @@ export { Marquee } from "./Marquee";
 export { FlipCard } from "./FlipCard";
 export { TiltCard } from "./TiltCard";
 export { DragCarousel } from "./DragCarousel";
+export { RingCarousel } from "./RingCarousel";
 export { DotField } from "./DotField";
 export { SiteLoader } from "./SiteLoader";
 export { SmoothScroll } from "./SmoothScroll";

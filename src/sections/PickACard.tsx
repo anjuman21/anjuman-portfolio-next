@@ -3,10 +3,11 @@
 import Image from "next/image";
 import { useState } from "react";
 import { IconButton, SectionHeading, Text } from "@/components/ui";
-import { DragCarousel, Reveal } from "@/components/motion";
+import { DragCarousel, Reveal, RingCarousel } from "@/components/motion";
 import styles from "./PickACard.module.css";
 
-// Figma: "Work · Fanned deck" (176:2026) — now a drag gallery (cover-flow).
+// Desktop — Figma: "Work · Tilted carousel (images only)" (213:2061), a ring that turns by itself.
+// Tablet and mobile — Figma: "Work · Fanned deck" (176:2208 / 176:2390), a drag gallery (cover-flow).
 
 type Card = {
   title: string;
@@ -63,6 +64,21 @@ const CARDS: Card[] = [
   },
 ];
 
+// Desktop ring, in Figma order. The angles are hand-tuned in Figma, so they aren't evenly spaced.
+const RING: { title: string; angle: number; image?: string }[] = [
+  { title: "Zentra", angle: 0, image: "/figma/work/zentra-desktop.png" },
+  { title: "Mira", angle: 55 },
+  { title: "Flight booking", angle: 135 },
+  { title: "GridZero", angle: 225 },
+  { title: "Opsyra", angle: 305 },
+];
+
+const RING_CARDS = RING.flatMap(({ title, image }) => {
+  const card = CARDS.find((c) => c.title === title);
+  return card ? [{ ...card, image: image ?? card.image }] : [];
+});
+const RING_ANGLES = RING.map((r) => r.angle);
+
 export function PickACard() {
   // Zentra (index 2) starts in the centre, as in Figma.
   const [active, setActive] = useState(2);
@@ -77,6 +93,29 @@ export function PickACard() {
         <Text variant="accentItalicSm" tone="secondary" className={styles.aside} nowrap>
           any card!
         </Text>
+      </Reveal>
+
+      <Reveal y={60} className={styles.ringWrap}>
+        <RingCarousel
+          items={RING_CARDS}
+          angles={RING_ANGLES}
+          getKey={(card) => card.title}
+          label="Projects: drag to turn, click a card to view the design"
+          className={styles.ring}
+          itemClassName={styles.ringItem}
+          renderItem={(card) => (
+            <a
+              href={card.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              draggable={false}
+              className={styles.ringCard}
+              aria-label={`${card.title}, ${card.subtitle}: ${card.linkLabel} (opens in a new tab)`}
+            >
+              <Image src={card.image} alt={`${card.title}, ${card.subtitle}`} fill sizes="640px" draggable={false} />
+            </a>
+          )}
+        />
       </Reveal>
 
       <Reveal y={60} className={styles.fanWrap}>
