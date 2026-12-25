@@ -64,26 +64,23 @@ const CARDS: Card[] = [
   },
 ];
 
-// Desktop grid: the five cards plus SoulSound, to fill two rows of three.
+// Desktop only for now: the drag gallery keeps its five cards.
+const PITWALL: Card = {
+  title: "Pitwall",
+  subtitle: "Race analytics · 2026",
+  image: "/figma/cards/pitwall.webp",
+  note: "Race analytics dashboard",
+  href: "https://dribbble.com/shots/28007140-Pitwall-Race-Analytics-Dashboard-UI-Data-Visualization",
+  linkLabel: DRIBBBLE,
+};
+
+// Desktop grid: the five cards plus Pitwall, two rows of three.
 const [GRIDZERO, OPSYRA, ZENTRA, MIRA, FLIGHT] = CARDS;
-const GRID: Card[] = [
-  GRIDZERO,
-  MIRA,
-  OPSYRA,
-  {
-    title: "SoulSound",
-    subtitle: "Music streaming · 2025",
-    image: "/figma/work/soulsound-case-study.png",
-    note: "Music streaming concept",
-    href: "https://www.behance.net/gallery/231780359/SoulSound-Frequency-Based-Music-for-Inner-Peace",
-    linkLabel: "View case study",
-  },
-  FLIGHT,
-  { ...ZENTRA, image: "/figma/work/zentra-desktop.png" },
-];
+const GRID: Card[] = [GRIDZERO, MIRA, OPSYRA, { ...ZENTRA, image: "/figma/work/zentra-desktop.png" }, FLIGHT, PITWALL];
 
 // Desktop ribbon, first card first. Neighbours alternate between light and dark.
 const RIBBON = [
+  "/figma/cards/pitwall.webp",
   "/figma/cards/gridzero.png",
   "/figma/work/soulsound-case-study.png",
   "/figma/cards/flight-booking.png",
