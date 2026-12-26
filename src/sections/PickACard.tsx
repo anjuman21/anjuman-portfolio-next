@@ -20,7 +20,6 @@ type Card = {
 };
 
 const DRIBBBLE = "View on Dribbble";
-const DRIBBBLE_PROFILE = "https://dribbble.com/Anjumansharear";
 
 const CARDS: Card[] = [
   {
@@ -71,7 +70,7 @@ const KARGOOS: Card = {
   subtitle: "Warehouse dashboard · 2026",
   image: "/figma/cards/kargoos.webp",
   note: "Warehouse operations dashboard",
-  href: DRIBBBLE_PROFILE, // no link to the shot itself yet
+  href: "https://dribbble.com/shots/28012626-KargoOS-Warehouse-Dashboard-UI-Inventory-Robot-Tracking",
   linkLabel: DRIBBBLE,
 };
 
@@ -152,7 +151,7 @@ export function PickACard() {
             <Text tone="secondary" className={styles.sceneNote}>
               Dashboards, AI tools and mobile apps. Click a card to see the full design.
             </Text>
-            <a href={DRIBBBLE_PROFILE} target="_blank" rel="noopener noreferrer" className={styles.captionLink}>
+            <a href="https://dribbble.com/Anjumansharear" target="_blank" rel="noopener noreferrer" className={styles.captionLink}>
               <Text as="span" variant="button" nowrap>
                 {DRIBBBLE} ↗
               </Text>
