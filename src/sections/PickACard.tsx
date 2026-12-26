@@ -20,6 +20,7 @@ type Card = {
 };
 
 const DRIBBBLE = "View on Dribbble";
+const DRIBBBLE_PROFILE = "https://dribbble.com/Anjumansharear";
 
 const CARDS: Card[] = [
   {
@@ -65,6 +66,15 @@ const CARDS: Card[] = [
 ];
 
 // Desktop only for now: the drag gallery keeps its five cards.
+const KARGOOS: Card = {
+  title: "KargoOS",
+  subtitle: "Warehouse dashboard · 2026",
+  image: "/figma/cards/kargoos.webp",
+  note: "Warehouse operations dashboard",
+  href: DRIBBBLE_PROFILE, // no link to the shot itself yet
+  linkLabel: DRIBBBLE,
+};
+
 const PITWALL: Card = {
   title: "Pitwall",
   subtitle: "Race analytics · 2026",
@@ -74,19 +84,19 @@ const PITWALL: Card = {
   linkLabel: DRIBBBLE,
 };
 
-// Desktop grid: the five cards plus Pitwall, two rows of three.
-const [GRIDZERO, OPSYRA, ZENTRA, MIRA, FLIGHT] = CARDS;
-const GRID: Card[] = [GRIDZERO, MIRA, OPSYRA, { ...ZENTRA, image: "/figma/work/zentra-desktop.png" }, FLIGHT, PITWALL];
+// Desktop grid, two rows of three. Zentra is left to the case studies and the drag gallery.
+const [GRIDZERO, OPSYRA, , MIRA, FLIGHT] = CARDS;
+const GRID: Card[] = [GRIDZERO, MIRA, OPSYRA, KARGOOS, FLIGHT, PITWALL];
 
-// Desktop ribbon, first card first. Neighbours alternate between light and dark.
+// Desktop ribbon, first card first. Neighbours differ in tone, so each card stands out.
 const RIBBON = [
   "/figma/cards/pitwall.webp",
   "/figma/cards/gridzero.png",
   "/figma/work/soulsound-case-study.png",
   "/figma/cards/flight-booking.png",
   "/figma/cards/mira.png",
-  "/figma/work/zentra-desktop.png",
   "/figma/work/gofood-case-study.png",
+  "/figma/cards/kargoos.webp",
   "/figma/cards/opsyra.png",
   "/figma/services/design-system.png",
 ];
@@ -142,7 +152,7 @@ export function PickACard() {
             <Text tone="secondary" className={styles.sceneNote}>
               Dashboards, AI tools and mobile apps. Click a card to see the full design.
             </Text>
-            <a href="https://dribbble.com/Anjumansharear" target="_blank" rel="noopener noreferrer" className={styles.captionLink}>
+            <a href={DRIBBBLE_PROFILE} target="_blank" rel="noopener noreferrer" className={styles.captionLink}>
               <Text as="span" variant="button" nowrap>
                 {DRIBBBLE} ↗
               </Text>
